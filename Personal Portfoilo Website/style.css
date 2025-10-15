@@ -3,72 +3,85 @@
 *{
     margin: 0;
     padding: 0;
-    border : none;
-    outline: none;
+    border: none;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+}
+
+/* keep keyboard focus usable (minimal) */
+:focus {
+    outline: 2px solid rgba(251,154,50,0.18);
+    outline-offset: 2px;
 }
 
 html{
     font-size: 62.5%;
 }
+
 body{
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     overflow-x: hidden;
     background: #edecec;
     color: #fb9a32;
 }
+
+/* Header */
 header{
     margin-top: 20px;
-    position : fixed;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     padding: 1rem 9%;
     background-color: transparent;
-    filter: drop-shadow(10px);
+    /* valid drop-shadow */
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
 }
+
 .logo{
     font-size: 3rem;
     font-weight: 800;
     color: #fb9a32;
-    transition: 0.5s ease;
+    transition: transform 0.5s ease;
     cursor: pointer;
 }
 .logo:hover{
     transform: scale(1.1);
 }
+
+/* Nav links */
 nav a{
     font-size: 1.8rem;
     font-weight: 500;
     color: #fb9a32;
     margin-left: 4rem;
     border-bottom: 3px solid transparent;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 nav a:hover,
 nav a.active{
     border-bottom: 3px solid #fb9a32;
     color: #fb9a32;
 }
+
+/* Responsive mobile nav */
 @media (max-width:995px){
     nav{
-        position:absolute;
-        top:0;
+        position: absolute;
+        top: 0;
+        right: 0;
         display: none;
-        right:0%;
-        width:40%;
+        width: 40%;
         border-left: 3px solid #fb9a32;
         border-bottom: 3px solid #fb9a32;
         background: #fff;
         border-bottom-left-radius: 2rem;
-        padding: 1rem solid;
-        background-color: #fff;
+        padding: 1rem;
         border-top: 0.1rem solid #fb9a32;
     }
     nav.active{
@@ -86,10 +99,14 @@ nav a.active{
         border-radius: 0.5rem;
     }
 }
+
+/* Sections - add top padding so fixed header doesn't overlap content */
 section{
     min-height: 100vh;
-    padding: 5rem 9% 5rem ;
+    padding: 8rem 9% 5rem;
 }
+
+/* Home section */
 .home{
     display: flex;
     justify-content: center;
@@ -97,34 +114,42 @@ section{
     gap: 8rem;
     background-color: #edecec;
 }
+
 .home .home-content h1{
     font-size: 6rem;
     font-weight: 700;
     line-height: 1.3;
 }
+
 span{
     color: #fb9a32;
 }
+
 .home .home-content h3{
     font-size: 4rem;
     font-weight: 700;
     margin-bottom: 1rem;
 }
+
+/* Image */
 .home-img{
     border-radius: 50%;
 }
 .home-img img{
     position: relative;
     width: 32vw;
+    max-width: 420px;
     border-radius: 50%;
-    box-shadow: 0 0 25px solid #fb9a32;
+    /* box-shadow without 'solid' */
+    box-shadow: 0 0 25px rgba(251,154,50,0.35);
     cursor: pointer;
-    transition: 0.2 linear;
+    transition: transform 0.2s linear;
 }
 .home-img img:hover{
-    font-size: 1.8rem;
-    font-weight: 500;
+    transform: scale(1.03);
 }
+
+/* Social icons */
 .social-icons a{
     display: inline-flex;
     justify-content: center;
@@ -136,15 +161,17 @@ span{
     font-size: 2rem;
     border-radius: 50%;
     margin: 3rem 1.5rem 3rem 0;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
     color: #fb9a32;
 }
 .social-icons a:hover{
     color: #fff;
     transform: scale(1.3) translateY(-5px);
     background-color: #fb9a32;
-    box-shadow: 0 0 25px solid #fb9a32;
+    box-shadow: 0 0 25px rgba(251,154,50,0.35);
 }
+
+/* Button */
 .btn{
     display: inline-block;
     padding: 1rem 2.8rem;
@@ -155,46 +182,67 @@ span{
     letter-spacing: 0.3rem;
     font-weight: 600;
     border: 2px solid #fb9a32;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
     cursor: pointer;
 }
 .btn:hover{
-    background-color: transparent;
-    color: #fb9a32;
-    box-shadow: 0 0 25px solid #fb9a32;
-    transform: scale3d(1.03);
     background-color: #edecec;
     color: #fb9a32;
-    box-shadow: 0 0 25px solid #fb9a32;
+    box-shadow: 0 0 25px rgba(251,154,50,0.35);
+    transform: scale(1.03);
 }
+
+/* Typing text container & behavior */
 .typing-text{
-    font-size: 34px;
+    font-size: 3.4rem; /* 34px */
     font-weight: 600;
     min-width: 280px;
+    position: relative;       /* needed so pseudo-elements position correctly */
+    display: inline-block;
+    white-space: nowrap;      /* keep words on one line */
+    overflow: visible;        /* ensure pseudo-elements aren't clipped */
 }
+
+/* the animated text */
 .typing-text span{
     position: relative;
+    display: inline-block;
+    z-index: 2;
+    white-space: nowrap;
 }
+
+/* the animated content (kept intact) */
 .typing-text span::before{
-    content: "Software Developer";
+    content: "Software Developer"; /* default fallback if keyframes fail */
     color: #fb9a32;
+    display: inline-block;
+    z-index: 2;
+    white-space: nowrap;
     animation: words 20s infinite;
 }
+
+/* blinking cursor (transparent background so it doesn't hide the words) */
 .typing-text span::after{
     content: "";
     position: absolute;
+    top: 0;
+    right: -8px;               /* move cursor slightly right of the word */
     height: 100%;
-    width: calc(100% + 8px);
+    width: 0;
     border-left: 3px solid #fb9a32;
-    background-color: #fb9a32;
-    right: -8;
+    background-color: transparent; /* keep transparent so it doesn't hide text */
+    z-index: 3;                /* cursor above the text */
+    pointer-events: none;
     animation: cursor 0.6s infinite;
 }
+
+/* cursor blink */
 @keyframes cursor{
-    to{
-        border-left: 3px solid #fb9a32;
-    }
+    50% { opacity: 0; }
+    to   { opacity: 1; }
 }
+
+/* your original words keyframes kept exactly as requested */
 @keyframes words{
     0%,20%{
         content: "Web Developer";
@@ -212,12 +260,14 @@ span{
         content: "Programmer";
     }
 }
-@media(max-width:1000px){
+
+/* responsive tweaks */
+@media (max-width:1000px){
     .home{
         gap: 4rem;
     }
 }
-@media(max-width:995px){
+@media (max-width:995px){
     .home{
         flex-direction: column;
         margin: 5rem 4rem;
@@ -230,6 +280,7 @@ span{
     }
     .home-img img{
         width: 70vw;
+        max-width: none;
         margin-top: 4rem;
     }
 }
